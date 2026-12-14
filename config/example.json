@@ -1,0 +1,7 @@
+{
+  "min_gap_days": 7,
+  "credentials": [
+    {"id":"db-prod","owner":"platform","system":"postgres","last_rotated":"2025-01-01","max_age_days":90,"shared":true,"active":true,"rotations":["2025-01-01"]},
+    {"id":"ci-token","owner":"","system":"ci","last_rotated":null,"max_age_days":90,"shared":false,"active":true,"rotations":[]}
+  ]
+}
