@@ -126,7 +126,10 @@ def audit(inventory_path: str, today: date | None = None) -> Report:
         report.errors.append(f"{inventory_path}: expected a JSON object with a 'credentials' list")
         return report
 
-    min_gap = int(cfg.get("min_gap_days", 7))
+    try:
+        min_gap = int(cfg.get("min_gap_days", 7))
+    except (TypeError, ValueError):
+        min_gap = 7
     source = inventory_path.split("/")[-1].split("\\")[-1]
     scored: list[tuple[int, str, int]] = []
 
@@ -146,7 +149,10 @@ def audit(inventory_path: str, today: date | None = None) -> Report:
         evidence = raw.splitlines()[lineno - 1].strip() if lineno else f"id={name}"
         score = 0
         last = _day(entry.get("last_rotated"))
-        max_age = int(entry.get("max_age_days", 90))
+        try:
+            max_age = int(entry.get("max_age_days", 90))
+        except (TypeError, ValueError):
+            max_age = 90
         rotations = [_day(x) for x in (entry.get("rotations") or [])]
         rotations = [d for d in rotations if d is not None]
         if not rotations and last is None:
