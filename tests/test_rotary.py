@@ -74,3 +74,8 @@ def test_text_json_and_gate(tmp_path):
     assert [f["rule"] for f in payload["findings"]] == [f.rule for f in report.sorted()]
     assert all(f.rule in render_text(report) for f in report.findings)
     assert not passes(report, "high")
+
+def test_missing_input_exits_two(tmp_path):
+    import importlib
+    cli = importlib.import_module("rotary.__main__")
+    assert cli.main(['--inventory', str(tmp_path / "missing-input")]) == 2
